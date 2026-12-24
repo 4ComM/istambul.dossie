@@ -74,9 +74,9 @@ blockquote small{display:block;font-size:2rem;font-weight:500;margin-top:.8rem}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:6rem}.two>div{border-top:.4rem solid var(--yel);padding-top:1.8rem;font-size:2.5rem}.two h3{font-size:3rem}
 /* campo */
 #time .body{align-content:center}#time .lead{max-width:146rem}
-.pit{display:grid;grid-template-columns:repeat(4,1fr);gap:2.6rem;max-width:146rem}.pit figure{margin:0}
+.pit{display:grid;grid-template-columns:repeat(5,1fr);gap:2rem;max-width:146rem}.pit figure{margin:0}
 .pit svg{display:block;width:100%;background:#0f6b3c;border-radius:1rem}
-.pit figcaption{margin-top:1.4rem;font-size:2.2rem;line-height:1.35}.pit figcaption b{display:block;font-size:2.7rem;margin-bottom:.3rem}
+.pit figcaption{margin-top:1.4rem;font-size:2.1rem;line-height:1.35}.pit figcaption b{display:block;font-size:2.7rem;margin-bottom:.3rem}
 .st{display:grid;gap:3.4rem;font-size:2.5rem}.st h3{font-size:2.9rem}
 /* redes */
 #redes .body{grid-template-columns:1fr 1fr;gap:7rem;align-items:stretch}
@@ -301,7 +301,7 @@ blockquote small{display:block;font-size:2rem;font-weight:500;margin-top:.8rem}
 
 <section id="time" class="so">
  <h2>Mais de um lugar para você no ataque</h2>
- <p class="lead">O técnico Emre Belözoğlu costuma usar um centroavante e três jogadores logo atrás dele. Você já jogou por dentro, pela direita e como 9, e pode somar com Kanté, Greenwood, Muriqi e Lukaku. São ideias: quem define é o técnico.</p>
+ <p class="lead">O técnico Emre Belözoğlu costuma usar um centroavante e três jogadores logo atrás dele. Você pode ser esse 9 ou jogar perto dele, ao lado de Kanté, Greenwood e companhia. São ideias: quem define é o técnico.</p>
  <div class="body"><div class="pit" id="pit"></div></div>
 </section>
 
@@ -360,7 +360,7 @@ blockquote small{display:block;font-size:2rem;font-weight:500;margin-top:.8rem}
  <p class="lead">Você brincou que está achando que só vai bem em time de praia. Fenerbahçe quer dizer “jardim do farol” e é também um bairro à beira do Mar de Mármara, no lado asiático de Istambul.</p>
  <div class="body">
   <div><div class="n">14 voos por semana</div><p>Diretos entre Istambul e São Paulo, em cerca de 14 horas.</p></div>
-  <div><div class="n">Praia a 1h20 de voo</div><p>Bodrum, destino de verão no Mar Egeu, tem voo direto de Istambul.</p></div>
+  <div><div class="n">Noite<br>e música</div><p>Kadıköy, o bairro do estádio, tem casas de show e música ao vivo. Combina com quem também faz música, como você.</p></div>
   <div><div class="n">Menos homicídios</div><p>Foram 2,4 por 100 mil habitantes na Turquia em 2024. No Brasil, 18,7.</p></div>
   <div><div class="n">Lembra São Paulo</div><p>É a comparação que Ederson faz. Ele diz que gosta de viver lá e que há muito o que fazer.</p></div>
  </div>
@@ -386,12 +386,13 @@ $('fx').innerHTML=Array.from({length:36},(_,i)=>`<i class="${i===16?'on':i<8?'o'
 $('tl').innerHTML=[1,2,2,3,2,6,7,3,2,2,2,2,2].map((p,i)=>`<div class="${p===1?'c':p===2?'v':''}"><span class="n">${p}º</span><small>${2014+i}</small></div>`).join('');
 $('gr').innerHTML=[['4,4','chegada<br>set 2024',4.4],['5','2 sem.<br>set 2024',5],['5,8','7 meses<br>abr 2025',5.8],['6,4','1 ano<br>set 2025',6.4],['7,8','23 meses<br>ago 2026',7.8]].map(([n,d,v])=>`<div><span class="n">${n}</span><s style="--h:${v/7.8}"></s><small>${d}</small></div>`).join('');
 const TRAS=[[37,58,'Kanté'],[63,58,'Guendouzi'],[14,78,'Brown'],[37,82,'Aké'],[63,82,'Škriniar'],[86,78,'Semedo'],[50,101,'Ederson']];
-const pit=(o,t,d)=>`<figure><svg viewBox="0 0 100 116" role="img" aria-label="${t}"><g fill="none" stroke="#fff" stroke-opacity=".4" stroke-width=".6"><path d="M3 3h94v110H3zM3 58h94M25 3v16h50V3M38 3v6h24V3M25 113V97h50v16M38 113v-6h24v6"/><circle cx="50" cy="58" r="11"/></g>${[...o,...TRAS].map(([x,y,n,me])=>`<circle cx="${x}" cy="${y}" r="${me?6:3.4}" fill="${me?'#ffe100':'#0b1f5b'}" stroke="#fff" stroke-width=".8"/><text x="${x}" y="${y+(me?13:9.4)}" text-anchor="middle" font-size="${me?7.6:5.4}" font-weight="700" fill="${me?'#ffe100':'#fff'}" font-family="Barlow,Arial">${n}</text>`).join('')}</svg><figcaption><b>${t}</b>${d}</figcaption></figure>`;
+const pit=(o,t,d)=>`<figure><svg viewBox="0 0 100 116" role="img" aria-label="${t}"><g fill="none" stroke="#fff" stroke-opacity=".4" stroke-width=".6"><path d="M3 3h94v110H3zM3 58h94M25 3v16h50V3M38 3v6h24V3M25 113V97h50v16M38 113v-6h24v6"/><circle cx="50" cy="58" r="11"/></g>${[...o,...TRAS].map(([x,y,n,me])=>`<circle cx="${x}" cy="${y}" r="${me?6:3.4}" fill="${me?'#ffe100':'#0b1f5b'}" stroke="#fff" stroke-width=".8"/><text x="${x}" y="${y+(me?13:9.4)}" text-anchor="middle" font-size="${me?8.4:5.9}" font-weight="700" fill="${me?'#ffe100':'#fff'}" font-family="Barlow,Arial">${n}</text>`).join('')}</svg><figcaption><b>${t}</b>${d}</figcaption></figure>`;
 const NOVE='Muriqi ou Lukaku';
-$('pit').innerHTML=pit([[31,14,NOVE],[69,18,'Você',1],[14,38,'Aydın'],[81,38,'Greenwood']],'Na dupla de ataque','Uma variação com dois na frente: você perto de um homem de área, livre para finalizar.')
+$('pit').innerHTML=pit([[50,13,'Você',1],[50,36,'Greenwood'],[16,31,'Aydın'],[82,31,'Kahveci']],'Camisa 9','O homem-gol do time, no lugar de Muriqi ou Lukaku. É a posição em que você mais jogou na carreira.')
++pit([[31,14,NOVE],[69,18,'Você',1],[14,38,'Aydın'],[81,38,'Greenwood']],'Na dupla de ataque','Dois na frente: você perto de um homem de área, livre para finalizar.')
 +pit([[50,12,NOVE],[84,28,'Você',1],[50,33,'Greenwood'],[16,29,'Aydın']],'Ponta direita','Cortando para a perna esquerda. Você já jogou aberto por ali.')
-+pit([[50,12,NOVE],[50,32,'Você',1],[16,29,'Aydın'],[81,29,'Greenwood']],'Camisa 10','Atrás do centroavante, para dar o passe e finalizar. Já são mais de 80 jogos como meia.')
-+pit([[50,12,NOVE],[16,28,'Você',1],[50,33,'Greenwood'],[84,29,'Aydın']],'Ponta esquerda','Uma alternativa durante o jogo, em um lado onde você também já jogou aberto.');
++pit([[50,12,NOVE],[50,32,'Você',1],[16,29,'Aydın'],[81,29,'Greenwood']],'Segundo atacante','Logo atrás do 9, para dar o passe e chegar na área. Você já fez muito essa função.')
++pit([[50,12,NOVE],[16,28,'Você',1],[50,33,'Greenwood'],[84,29,'Aydın']],'Ponta esquerda','Uma alternativa durante o jogo. Em 2026, você apareceu bastante por esse lado.');
 /* navegação (só no computador; no celular a página rola) */
 const S=[...document.querySelectorAll('section')],N=['Início','Torcida','Clássicos','Brasileiros','Títulos','Você','Emre','Posições','Chances','Redes','Europa','Istambul','Fim'];
 let at=0;
